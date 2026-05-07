@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Escalas 1 - El Instrumento</title>
+    <style>
+        :root { --primary: #1565C0; --secondary: #37474F; --dark: #212121; --font-size-text: 1.3rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; overflow: hidden; }
+        .text-side { padding: 20px; display: flex; flex-direction: column; justify-content: center; background-color: #f1f4f9; }
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 15px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        ul { list-style: none; }
+        li { font-size: var(--font-size-text); line-height: 1.4; margin-bottom: 12px; color: var(--dark); font-weight: 500; display: flex; align-items: flex-start; }
+        li::before { content: "▶"; color: var(--primary); margin-right: 10px; font-size: 1rem; margin-top: 5px; }
+        .visual-side { background: var(--secondary); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px; color: white; }
+        .svg-container { width: 90%; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .label { margin-top: 10px; font-weight: bold; font-size: 1.1rem; color: #FFC107; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Escalas de Medición</h1>
+        <ul>
+            <li><strong>Instrumento:</strong> Se usan escalas de reducción para tomar medidas exactas.</li>
+            <li><strong>Regla de Oro:</strong> Solo se emplean para medir, <strong>no para trazar líneas</strong>.</li>
+            <li><strong>Ubicación:</strong> La escala siempre se anota en el recuadro de título del dibujo.</li>
+        </ul>
+    </section>
+    <section class="visual-side">
+        <div class="svg-container">
+            <svg viewBox="0 0 200 80" width="100%">
+                <!-- Escalímetro Triangular simplificado -->
+                <polygon points="10,60 190,60 180,30 20,30" fill="#eee" stroke="#333" stroke-width="1"/>
+                <line x1="20" y1="60" x2="180" y2="60" stroke="#000" stroke-width="1.5"/>
+                <!-- Marcas de escala -->
+                <line x1="30" y1="60" x2="30" y2="50" stroke="#000"/>
+                <line x1="50" y1="60" x2="50" y2="55" stroke="#000"/>
+                <line x1="70" y1="60" x2="70" y2="50" stroke="#000"/>
+                <line x1="90" y1="60" x2="90" y2="55" stroke="#000"/>
+                <line x1="110" y1="60" x2="110" y2="50" stroke="#000"/>
+                <text x="25" y="45" font-size="8" fill="#d32f2f" font-weight="bold">1:100</text>
+            </svg>
+        </div>
+        <p class="label">Escalímetro de Reducción</p>
+    </section>
+</div>
+</body>
+</html>

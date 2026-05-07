@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ingeniería Concurrente</title>
+    <style>
+        :root { --primary: #1976D2; --font-size: 1.2rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #000; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .slide { width: 100%; height: 100%; background: #fff; padding: 20px; display: flex; flex-direction: column; }
+        h1 { color: var(--primary); font-size: 1.6rem; text-align: center; margin-bottom: 10px; }
+        .content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex-grow: 1; }
+        .list-box { display: flex; flex-direction: column; justify-content: center; }
+        li { font-size: var(--font-size); margin-bottom: 8px; font-weight: 500; }
+        .lifecycle { border: 3px solid var(--primary); border-radius: 15px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 15px; background: #E3F2FD; }
+        .tag { background: var(--primary); color: white; padding: 5px 10px; margin: 4px; border-radius: 4px; font-size: 0.9rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <h1>Integración del Ciclo de Vida</h1>
+    <div class="content">
+        <div class="list-box">
+            <ul>
+                <li>Optimiza todos los elementos del ciclo de vida simultáneamente.</li>
+                <li>Involucra a <strong>todas las disciplinas</strong> desde el inicio.</li>
+                <li>Reduce cambios de ingeniería y costos de desarrollo.</li>
+            </ul>
+        </div>
+        <div class="lifecycle">
+            <div class="tag">CONCEPCIÓN</div>
+            <div class="tag">DESARROLLO</div>
+            <div class="tag">PRODUCCIÓN</div>
+            <div class="tag">USO</div>
+            <div class="tag">RECICLAJE</div>
+            <p style="width:100%; text-align:center; margin-top:10px; font-weight:bold; color:var(--primary);">Sincronización Total</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .slide {
+            width: 800px;
+            height: 450px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-grow: 1;
+        }
+        .text-section {
+            width: 55%;
+        }
+        .visual-section {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.4;
+        }
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        .label {
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #666;
+            text-align: center;
+        }
+        svg {
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.1));
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <h1>Uso de Escuadras Técnicas</h1>
+    
+    <div class="content">
+        <div class="text-section">
+            <ul>
+                <li><strong>Función:</strong> Trazado de líneas verticales y con pendiente (en conjunto con la regla paralela).</li>
+                <li><strong>Tipos Estándar:</strong> Escuadras de <strong>30°/60°</strong> y de <strong>45°</strong>.</li>
+                <li><strong>Versatilidad:</strong> Combinadas permiten construir ángulos en múltiplos de <strong>15°</strong>.</li>
+                <li><strong>Ángulos Especiales:</strong> Se utiliza la <strong>escuadra ajustable</strong> para cualquier otra inclinación.</li>
+            </ul>
+        </div>
+
+        <div class="visual-section">
+            <!-- Esquema Escuadra 45° -->
+            <div>
+                <svg width="150" height="150" viewBox="0 0 100 100">
+                    <polygon points="10,90 90,90 10,10" fill="none" stroke="#3498db" stroke-width="2"/>
+                    <path d="M 10 80 L 20 80 L 20 90" fill="none" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="50" y="85" font-size="8" fill="#666">45°</text>
+                    <text x="15" y="45" font-size="8" fill="#666">45°</text>
+                </svg>
+                <div class="label">Escuadra de 45°</div>
+            </div>
+
+            <!-- Esquema Escuadra 30/60° -->
+            <div>
+                <svg width="180" height="100" viewBox="0 0 120 70">
+                    <polygon points="10,60 110,60 10,10" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="90" y="55" font-size="8" fill="#666">30°</text>
+                    <text x="15" y="25" font-size="8" fill="#666">60°</text>
+                </svg>
+                <div class="label">Cartabón (30°/60°)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación 7 - Bosquejo Técnico</title>
+    <style>
+        :root { 
+            --blueprint-blue: #1e40af;
+            --bg-dark: #0f172a;
+            --tech-orange: #f97316;
+            --text-light: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 35% 65%;
+            width: 100%;
+            height: 100%;
+        }
+        .text-panel {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 2px solid var(--tech-orange);
+            z-index: 10;
+        }
+        .image-panel {
+            background-color: #e2e8f0; /* Fondo claro para resaltar el bosquejo */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px; /* Efecto papel milimetrado sutil */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        .image-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Ajusta la altura sin deformar */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid #94a3b8;
+        }
+        h1 { 
+            color: var(--tech-orange); 
+            font-size: 1.5rem; 
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        p { 
+            font-size: 0.95rem; 
+            line-height: 1.5; 
+            text-align: justify;
+            opacity: 0.9;
+        }
+        .specs {
+            margin-top: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            color: var(--tech-orange);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sección de Información Técnica -->
+        <div class="text-panel">
+            <h1>Bosquejo Técnico</h1>
+            <p>
+                El bosquejo es la fase inicial donde los ingenieros y diseñadores plasman sus ideas técnicas. 
+                A diferencia del dibujo artístico, aquí prevalece la <b>precisión, la escala y la funcionalidad</b> necesaria para la fabricación industrial.
+            </p>
+            <div class="specs">
+                > ESCALA: 1:1 <br>
+                > TIPO: BOSQUEJO PRELIMINAR <br>
+                > FORMATO: HORIZONTAL (ADAPTADO)
+            </div>
+        </div>
+
+        <!-- Visualización del Bosquejo Técnico -->
+        <div class="image-panel">
+            <div class="image-container">
+                <img src="presentacion7.png" alt="Bosquejo de Dibujo Técnico">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

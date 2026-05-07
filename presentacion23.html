@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>1-4 Mobiliario de Dibujo Clásico</title>
+    <style>
+        :root {
+            --primary: #0891b2; /* Cian Técnico */
+            --dark-steel: #334155;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #1e293b;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .main-card {
+            background: #ffffff;
+            width: 100%;
+            height: 95vh;
+            border-radius: 16px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-right: 8px solid var(--primary);
+        }
+
+        /* Contenido izquierdo */
+        .info-side {
+            flex: 1.4;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        .desc-text {
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: var(--dark-steel);
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .spec-item {
+            background: var(--bg-light);
+            border-left: 4px solid var(--primary);
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .spec-item b { font-size: 0.95rem; color: var(--primary); display: block; text-transform: uppercase; }
+        .spec-item span { font-size: 0.95rem; color: #475569; }
+
+        /* Contenedor de Imagen Vertical */
+        .image-side {
+            flex: 0.6;
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .img-frame {
+            height: 85%;
+            width: 100%;
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .img-frame img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .fig-label {
+            margin-top: 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        @media (max-height: 450px) {
+            h1 { font-size: 1.1rem; }
+            .desc-text { font-size: 0.9rem; margin-bottom: 10px; }
+            .spec-item { padding: 6px; }
+            .spec-item span { font-size: 0.95rem; }
+            .info-side { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="info-side">
+            <h1>Mobiliario de Ingeniería</h1>
+            
+            <p class="desc-text">
+                En los despachos tradicionales, el mobiliario <b>estaba</b> diseñado para maximizar el espacio mediante restiradores empotrados y superficies de protección técnica.
+            </p>
+
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <b>Versatilidad</b>
+                    <span>Mesas giratorias para guardado o uso compartido.</span>
+                </div>
+                <div class="spec-item">
+                    <b>Protección</b>
+                    <span>Recubrimientos especiales contra perforaciones.</span>
+                </div>
+                <div class="spec-item">
+                    <b>Ergonomía</b>
+                    <span>Sillas y mesas de trazo ajustables al dibujante.</span>
+                </div>
+                <div class="spec-item">
+                    <b>Almacenamiento</b>
+                    <span>Archivos verticales y dispositivos para equipo.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="image-side">
+            <div class="img-frame">
+                <img src="presentacion23.png" alt="Mobiliario de Dibujo Clásico">
+            </div>
+            <p class="fig-label">FIG 1-4-1: PUESTO INTEGRADO</p>
+        </div>
+    </div>
+
+</body>
+</html>

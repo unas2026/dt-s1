@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mercado Laboral Perú - SVG</title>
+    <style>
+        :root {
+            --primary: #0891b2;
+            --secondary: #164e63;
+            --accent: #22d3ee;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            flex-grow: 1;
+            padding: 20px 10% 40px 10%;
+        }
+
+        .spacer { flex-grow: 1; }
+
+        .main-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-top: 8px solid var(--primary);
+            animation: slideUp 0.7s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 20px; text-transform: uppercase; text-align: center; }
+
+        .content-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; }
+
+        .text-block p { margin-bottom: 15px; line-height: 1.6; text-align: justify; font-size: 1rem; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .stat-item { 
+            background: #f8fafc; 
+            padding: 12px; 
+            border-radius: 10px; 
+            border-left: 4px solid var(--primary);
+            font-size: 0.85rem;
+        }
+        .stat-item strong { display: block; color: var(--secondary); margin-bottom: 4px; }
+
+        /* Estilos para el SVG */
+        .svg-side {
+            display: flex;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .map-svg { width: 100%; height: auto; max-height: 250px; }
+
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            .wrapper { padding: 10px 5% 20px 5%; }
+            .main-card { padding: 20px; }
+            h1 { font-size: 1.4rem; margin-bottom: 10px; }
+            .content-layout { gap: 15px; }
+            .text-block p { font-size: 0.9rem; margin-bottom: 5px; }
+            .stat-item { padding: 8px; font-size: 0.75rem; }
+            .svg-side { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="spacer"></div>
+        <div class="main-card">
+            <h1>Oportunidades Laborales en Perú</h1>
+            <div class="content-layout">
+                <div class="text-block">
+                    <p>En la realidad peruana, el <strong>90% de los dibujantes</strong> labora en la industria privada, impulsando sectores estratégicos para el desarrollo nacional.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <strong>Minería y Energía</strong>
+                            Planos de estructuras y redes eléctricas (Antamina, Quellaveco).
+                        </div>
+                        <div class="stat-item">
+                            <strong>Infraestructura</strong>
+                            Diseño vial y edificaciones con metodología BIM.
+                        </div>
+                        <div class="stat-item">
+                            <strong>Gestión Pública</strong>
+                            Catastro y obras en Municipalidades y Gobiernos Regionales.
+                        </div>
+                        <div class="stat-item">
+                            <strong>Manufactura</strong>
+                            Plantas industriales y metalmecánica de exportación.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="svg-side">
+                    <svg viewBox="0 0 200 200" class="map-svg">
+                        <path d="M70 20 L90 30 L110 60 L120 100 L110 150 L80 180 L50 150 L40 100 L50 50 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        
+                        <circle cx="90" cy="60" r="6" fill="#0891b2">
+                            <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx="105" cy="110" r="6" fill="#0891b2">
+                            <animate attributeName="r" values="6;8;6" dur="2.5s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx="70" cy="140" r="6" fill="#0891b2">
+                            <animate attributeName="r" values="6;8;6" dur="1.8s" repeatCount="indefinite" />
+                        </circle>
+                        
+                        <line x1="90" y1="60" x2="105" y2="110" stroke="#0891b2" stroke-width="1" stroke-dasharray="4"/>
+                        <line x1="105" y1="110" x2="70" y2="140" stroke="#0891b2" stroke-width="1" stroke-dasharray="4"/>
+                        
+                        <g transform="translate(85, 90) scale(0.3)">
+                            <path d="M50 0 L60 20 L80 20 L70 40 L80 60 L60 60 L50 80 L40 60 L20 60 L30 40 L20 20 L40 20 Z" fill="#0891b2"/>
+                        </g>
+                        
+                        <text x="100" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#164e63">RED INDUSTRIAL PERÚ</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

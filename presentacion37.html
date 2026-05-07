@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Borradores y Limpiadores</title>
+    <style>
+        :root { --primary: #303F9F; --secondary: #1A237E; --dark: #212121; --font-size-text: 1.3rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; overflow: hidden; }
+        .text-side { padding: 25px; display: flex; flex-direction: column; justify-content: center; background-color: #E8EAF6; }
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 15px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        ul { list-style: none; }
+        li { font-size: var(--font-size-text); line-height: 1.4; margin-bottom: 12px; color: var(--dark); font-weight: 500; display: flex; align-items: flex-start; }
+        li::before { content: "🧼"; margin-right: 12px; font-size: 1.1rem; }
+        .visual-side { background: var(--secondary); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; color: white; }
+        .tool-box { background: white; padding: 20px; border-radius: 12px; width: 85%; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+        .label { margin-top: 15px; font-weight: bold; color: #FFD54F; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Limpieza del Dibujo</h1>
+        <ul>
+            <li><strong>Borradores:</strong> Especiales para eliminar suciedad, tinta o lápiz sin dañar el papel.</li>
+            <li><strong>Limpiadores:</strong> Partículas de goma que limpian mientras deslizas las escuadras.</li>
+            <li><strong>Beneficio:</strong> Eliminan manchas de mina y evitan que las herramientas ensucien la lámina.</li>
+        </ul>
+    </section>
+    <section class="visual-side">
+        <div class="tool-box">
+            <svg viewBox="0 0 100 60" width="100%">
+                <!-- Goma de borrar -->
+                <rect x="20" y="10" width="60" height="30" fill="#fff" stroke="#303F9F" stroke-width="2" rx="3"/>
+                <path d="M 60 10 L 80 10 L 80 40 L 60 40 Z" fill="#FFCDD2" />
+                <!-- Partículas de limpieza -->
+                <circle cx="25" cy="50" r="1.5" fill="#303F9F"/>
+                <circle cx="45" cy="48" r="1.5" fill="#303F9F"/>
+                <circle cx="70" cy="52" r="1.5" fill="#303F9F"/>
+            </svg>
+        </div>
+        <p class="label">Mantenimiento de la Lámina</p>
+    </section>
+</div>
+</body>
+</html>

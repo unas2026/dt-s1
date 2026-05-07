@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Pro - UNAS</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --ui-bg: #2c3e50;
+            --accent: #ff9800;
+            --accent-dark: #e64a19;
+            --modal-overlay: rgba(0, 0, 0, 0.9);
+            --nav-btn: #34495e;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0; padding: 0;
+            height: 100vh; width: 100vw;
+            overflow: hidden; 
+            background-color: #121212;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+        }
+
+        /* --- Pantalla de Bloqueo --- */
+        #lock-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #1a1a1a; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10000;
+            color: white; text-align: center;
+        }
+
+        .login-box {
+            background: #2c3e50; padding: 30px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 90%; max-width: 350px;
+        }
+
+        .login-box input {
+            width: 100%; padding: 12px; margin: 15px 0;
+            border: none; border-radius: 5px; font-size: 1.1rem; text-align: center;
+        }
+
+        .btn-login {
+            background: var(--accent); color: white; border: none;
+            padding: 10px 20px; width: 100%; border-radius: 5px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+
+        .btn-login:hover { background: var(--accent-dark); }
+
+        /* --- Interfaz Principal --- */
+        .main-container {
+            display: flex; flex-direction: column;
+            height: 100%; padding: 5px;
+        }
+
+        .toolbar {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; min-height: 45px; padding: 5px; 
+            color: #ecf0f1; margin-bottom: 5px; gap: 10px;
+        }
+
+        .nav-controls {
+            display: flex; gap: 4px; align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .btn-nav {
+            background: var(--nav-btn); color: white;
+            border: none; padding: 8px 10px;
+            border-radius: 4px; cursor: pointer;
+            font-size: 0.8rem; transition: 0.2s;
+        }
+
+        .page-selector {
+            display: flex; align-items: center; gap: 3px;
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px; border-radius: 4px;
+        }
+
+        #page-input {
+            width: 35px; background: transparent; border: none;
+            color: var(--accent); text-align: center; font-weight: bold;
+        }
+
+        .actions-group {
+            display: flex; gap: 5px;
+        }
+
+        .btn-action {
+            background: var(--accent); color: white; border: none;
+            padding: 8px 12px; border-radius: 6px; cursor: pointer;
+            font-weight: bold; font-size: 0.85rem;
+        }
+
+        .btn-fs { background: #555; }
+
+        .iframe-wrapper {
+            flex: 1; border: 2px solid var(--ui-bg);
+            border-radius: 8px; background: #fff;
+            overflow: hidden; position: relative;
+        }
+
+        #viewer { width: 100%; height: 100%; border: none; opacity: 0; }
+
+        /* --- Modales --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--modal-overlay); display: none;
+            justify-content: center; align-items: center;
+            z-index: 9999; backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: #fff; padding: 20px; border-radius: 20px;
+            text-align: center; width: 90%; max-width: 500px;
+        }
+
+        #number-display {
+            font-size: 2.2rem; font-weight: 800; color: var(--ui-bg);
+            margin: 20px 0; min-height: 80px; display: flex;
+            align-items: center; justify-content: center; text-transform: uppercase;
+        }
+
+        .btn-close {
+            margin-top: 10px; padding: 12px 25px;
+            background: var(--ui-bg); color: white; border: none;
+            border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+
+        /* --- Responsive Móvil (Horizontal) --- */
+        @media (max-width: 768px) {
+            .btn-nav span { display: none; } /* Ocultar texto de botones en móvil */
+            h1 { font-size: 1.5rem; }
+            #number-display { font-size: 1.5rem; }
+            .toolbar { height: auto; }
+        }
+    </style>
+</head>
+<body onclick="enfocarVentana()">
+
+    <div id="lock-screen">
+        <div class="login-box">
+            <h3>🔐 Acceso Docente</h3>
+            <p style="font-size: 0.8rem; opacity: 0.8;">Ing. Robin Herrera</p>
+            <input type="password" id="pass-input" placeholder="Contraseña">
+            <button class="btn-login" onclick="verificarPass()">INGRESAR</button>
+            <p id="error-msg" style="color: #ff5252; font-size: 0.8rem; margin-top: 10px; display: none;">Contraseña incorrecta</p>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="toolbar">
+            <div class="nav-controls">
+                <button class="btn-nav" onclick="irInicio()">«<span> Inicio</span></button>
+                <button class="btn-nav" id="btnPrev" onclick="retroceder()">‹</button>
+                
+                <div class="page-selector">
+                    <input type="number" id="page-input" min="1" value="1">
+                    <span id="total-display" style="font-size: 0.8rem;">/ 0</span>
+                </div>
+
+                <button class="btn-nav" id="btnNext" onclick="avanzar()">›</button>
+                <button class="btn-nav" onclick="irFin()"><span>Fin </span>»</button>
+            </div>
+            
+            <div class="actions-group">
+                <button class="btn-action btn-fs" onclick="toggleFullScreen()">📺 <span>FS</span></button>
+                <button class="btn-action" onclick="iniciarSorteo()">🎲 <span>SORTEO</span></button>
+            </div>
+        </div>
+
+        <div class="iframe-wrapper" id="main-frame">
+            <iframe id="viewer" src="" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <div id="modalSorteo" class="modal-overlay">
+        <div class="modal-content">
+            <p style="color: #666; font-weight: bold; letter-spacing: 1px;">SELECCIONANDO...</p>
+            <div id="number-display">---</div>
+            <button id="btnClose" class="btn-close" style="display:none" onclick="cerrarModal()">CONTINUAR CLASE</button>
+        </div>
+    </div>
+
+    <script>
+        // --- SEGURIDAD ---
+        function verificarPass() {
+            const pass = document.getElementById('pass-input').value;
+            if(pass === "ROBIN123") {
+                document.getElementById('lock-screen').style.display = 'none';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+        
+        // Permitir Enter en el login
+        document.getElementById('pass-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') verificarPass();
+        });
+
+        // --- PANTALLA COMPLETA ---
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // --- CONFIGURACIÓN DE DIAPOSITIVAS ---
+        const totalSlides = 63; 
+        const presentaciones = Array.from({length: totalSlides+1}, (_, i) => `presentacion${i}.html`);
+const listaEstudiantes = [
+    "AQUINO AQUINO, JHURVIT MARCELO",
+    "AVALOS ROJAS, GERSON MOISES",
+    "BURGA SALDAÑA, JOSE ADRIANO",
+    "CAJAS PONCE, BRYAN JEAN PIERO",
+    "CERVANTES SILVA, ERICK CHRISTIAN",
+    "COLLAZOS MANDUJANO, NEIL ALEXANDER",
+    "CRUZ JIMENEZ, ALVARO ALONZO",
+    "DEXTRE GOMEZ, LUIS ALEXIS",
+    "ESPINOZA CARRASCO, JAMES HARRY",
+    "FABIAN ALVAREZ, DARIO",
+    "FARFAN CACERES, ERICK ALCIBIADES",
+    "GARGATE FLORES, ISAAC TERRY",
+    "HILDEBRANDT PISCO, ROSEMBER",
+    "JARA LARA, JORGE ANTONIO",
+    "LLANCACHAGUA DAVIRAN, YERMI SMITH",
+    "MATTOS HUAYANAY, ROYER CIPIRIAN",
+    "MORENO GONZALES, RITHIK ROSHAN",
+    "OCHOA CLEMENTE, JHONATAN",
+    "OSPINO AQUINO, JOSEPH HAROLD",
+    "PAUCAR SORIA, BRAYAN MIGDOL",
+    "RAMIREZ FACHIN, FAVIO JUNIOR",
+    "RAMOS TERAN, DAVID EDMUNDO",
+    "RIOS TUESTA, AUGUSTO ALEXANDER",
+    "ROJAS EUGENIO, GREISE MINORY",
+    "SANTACRUZ BAYLON, JARRY NILTON",
+    "SIPIRAN NOBLEJAS, REY DAVID",
+    "SOBRADO MEZA, CARLOS",
+    "TRINIDAD ROSAS, SMITH EDNAYDER",
+    "TRUJILLO SALDAÑA, ALCIDES MANUEL",
+    "VASQUEZ BARDALES, MIQUEAS JAIR",
+    "ZAQUINAULA MOZOMBITE, JEAN PIER",
+    "ALARCON TINEO, WALTER JHORDAN",
+    "AQUINO ATAVILLOS, JHOAN JESUS",
+    "BORROVICH JULCA, ISAAC BENJAMIN",
+    "CADILLO CRISPIN, GUILARDINHO",
+    "CALLAN CUSTODIO, YEMERSON JUAN",
+    "CHIPANA CUESTA, CARLOS JESUS",
+    "CONTRERAS TAIRO, LUIS FERNANDO",
+    "DEL CASTILLO RIOS, CARLOS",
+    "ESCUDERO PUMACHAICO, HENSY JACKSON",
+    "ESPIRITU DE LA O, CRISTHIAN ROSHUAD",
+    "FANO HERRERA, WILSON EDWARD",
+    "GARCIA CASTILLO, AARON MATIAS",
+    "HERRERA SIFUENTES, WUHESLEHY SMITH",
+    "HUARAQUISPE MONTOYA, MILTON YONATAN",
+    "JUSTO FERRER, KIM DAE YOU",
+    "LOPEZ AMBICHO, JHAIR CLACK",
+    "MENDO CARMONA, JOYCE JERIEL",
+    "NIETO PEREZ, ARTHUR HENRY",
+    "OSORIO RAMIREZ, KRISTOPHER DIEGO",
+    "PARRA CABALLERO, FLOR DE MARIA GEORGINA",
+    "PONCE COMBERCIO, JEAN MAYKOL",
+    "RAMOS DURAN, YACK YERZON",
+    "RETIS AQUINO, YURINIO YUGARI",
+    "ROJAS CARRION, ATILIO NESTOR GABRIEL",
+    "SAJAMIN ESCUDERO, JAZZIEL ARTURO",
+    "SANTOS JAPA, BRAYAN OMAR",
+    "SOBRADO ISIDRO, ANDEL",
+    "TOCTO PEREZ, RUSBEL TARDELY",
+    "TRUJILLO DE LA O, LEHILTON",
+    "TUESTA VENANCINO, LEWIS ALFONSO",
+    "VILLANUEVA GUTIERREZ, HANS LUIS"
+];
+        let currentIndex = 0;
+        const viewer = document.getElementById('viewer');
+        const pageInput = document.getElementById('page-input');
+        const totalDisplay = document.getElementById('total-display');
+        const modal = document.getElementById('modalSorteo');
+        const numberDisplay = document.getElementById('number-display');
+        const btnClose = document.getElementById('btnClose');
+
+        window.onload = () => {
+            totalDisplay.innerText = `/ ${totalSlides}`;
+            updateSlide(0);
+        };
+
+        function updateSlide(index) {
+            if (index < 0 || index >= presentaciones.length) return;
+            currentIndex = index;
+            viewer.style.opacity = "0";
+            document.getElementById('btnPrev').disabled = (currentIndex === 0);
+            document.getElementById('btnNext').disabled = (currentIndex === presentaciones.length - 1);
+            pageInput.value = currentIndex + 1;
+
+            setTimeout(() => {
+                viewer.src = presentaciones[currentIndex];
+            }, 150);
+        }
+
+        function avanzar() { if (currentIndex < presentaciones.length - 1) updateSlide(currentIndex + 1); }
+        function retroceder() { if (currentIndex > 0) updateSlide(currentIndex - 1); }
+        function irInicio() { updateSlide(0); }
+        function irFin() { updateSlide(presentaciones.length - 1); }
+
+        // --- TECLADO ---
+        const manejarTeclas = (e) => {
+            if (document.activeElement.tagName === "INPUT") return;
+            if (e.key === "ArrowRight") avanzar();
+            else if (e.key === "ArrowLeft") retroceder();
+        };
+        window.addEventListener('keydown', manejarTeclas);
+
+        viewer.onload = () => {
+            viewer.style.opacity = "1";
+            try { viewer.contentWindow.addEventListener('keydown', manejarTeclas); } catch(e) {}
+        };
+
+        // --- SORTEO ---
+        function iniciarSorteo() {
+            modal.style.display = 'flex';
+            btnClose.style.display = 'none';
+            numberDisplay.style.color = 'var(--ui-bg)';
+            let duracion = 2500;
+            let tiempo = 0;
+            const iteracion = setInterval(() => {
+                const randomName = listaEstudiantes[Math.floor(Math.random() * listaEstudiantes.length)];
+                numberDisplay.innerText = randomName;
+                tiempo += 80;
+                if (tiempo >= duracion) {
+                    clearInterval(iteracion);
+                    numberDisplay.style.color = 'var(--accent)';
+                    btnClose.style.display = 'inline-block';
+                }
+            }, 80);
+        }
+
+        function cerrarModal() { modal.style.display = 'none'; }
+        function enfocarVentana() { if (document.activeElement.tagName !== "INPUT") window.focus(); }
+    </script>
+</body>
+</html>

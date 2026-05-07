@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Curvas Irregulares</title>
+    <style>
+        :root { --primary: #AD1457; --secondary: #880E4F; --dark: #212121; --font-size-text: 1.3rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; overflow: hidden; }
+        .text-side { padding: 20px; display: flex; flex-direction: column; justify-content: center; background-color: #FCE4EC; }
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 12px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        li { font-size: var(--font-size-text); line-height: 1.3; margin-bottom: 8px; color: var(--dark); font-weight: 500; list-style: none; display: flex; }
+        li::before { content: "↝"; color: var(--primary); margin-right: 10px; font-weight: bold; font-size: 1.5rem; line-height: 1; }
+        .visual-side { background: var(--secondary); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; }
+        .svg-container { width: 90%; background: white; padding: 10px; border-radius: 10px; box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
+        .btn-flex { margin-top: 15px; padding: 10px 20px; background: #FFC107; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Curvas No Circulares</h1>
+        <ul>
+            <li><strong>Plantillas Irregulares:</strong> Para radios variables (elipses, espirales).</li>
+            <li><strong>Técnica:</strong> Se marcan puntos de intersección y se unen suavemente.</li>
+            <li><strong>Junquillos Flexibles:</strong> Se doblan para ajustarse a cualquier contorno.</li>
+            <li><strong>Radio Mínimo:</strong> Pueden ajustarse hasta 3 in (75 mm).</li>
+        </ul>
+    </section>
+    <section class="visual-side">
+        <div class="svg-container">
+            <svg viewBox="0 0 200 120" width="100%">
+                <!-- Puntos de guía -->
+                <circle cx="30" cy="80" r="2" fill="red" />
+                <circle cx="70" cy="40" r="2" fill="red" />
+                <circle cx="120" cy="60" r="2" fill="red" />
+                <circle cx="170" cy="20" r="2" fill="red" />
+                <!-- Curva irregular animada -->
+                <path id="curve-path" d="M 30 80 Q 70 40 120 60 T 170 20" fill="none" stroke="#AD1457" stroke-width="3" stroke-dasharray="250" stroke-dashoffset="250" />
+            </svg>
+        </div>
+        <button class="btn-flex" onclick="trazarCurva()">SIMULAR UNIÓN</button>
+    </section>
+</div>
+<script>
+    let dibujado = false;
+    function trazarCurva() {
+        const path = document.getElementById('curve-path');
+        path.style.transition = "stroke-dashoffset 1.5s ease-in-out";
+        path.style.strokeDashoffset = dibujado ? "250" : "0";
+        dibujado = !dibujado;
+    }
+</script>
+</body>
+</html>

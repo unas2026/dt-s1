@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AutoCAD - Ing. Robin Herrera</title>
+    <style>
+        :root {
+            --primary: #00B0FF; /* Azul brillante (estilo CAD) */
+            --bg-dark: #1E1E1E; /* Fondo oscuro de interfaz */
+            --accent: #CFD8DC;
+            --font-main: 1.5rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            border: 8px solid var(--primary);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            color: white;
+        }
+
+        /* Lado Izquierdo: Branding y Título */
+        .brand-side {
+            background: linear-gradient(135deg, #121212 0%, #263238 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+            border-right: 2px solid var(--primary);
+        }
+
+        .software-name {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .versatility {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-top: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Lado Derecho: Puntos Clave */
+        .content-side {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .key-points {
+            list-style: none;
+        }
+
+        .key-points li {
+            font-size: var(--font-main);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .key-points li::before {
+            content: '>';
+            color: var(--primary);
+            margin-right: 15px;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 1.8rem;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        @media (max-height: 450px) {
+            .software-name { font-size: 2.5rem; }
+            .key-points li { font-size: 1.2rem; margin-bottom: 12px; }
+            .versatility { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <section class="brand-side">
+        <div class="software-name">AutoCAD</div>
+        <div class="versatility">El Estándar de la Industria</div>
+        <div style="margin-top: 30px; opacity: 0.5;">
+            <!-- Icono simplificado de rejilla/plano -->
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1">
+                <path d="M3 3h18v18H3V3zM3 9h18M3 15h18M9 3v18M15 3v18" />
+            </svg>
+        </div>
+    </section>
+
+    <section class="content-side">
+        <ul class="key-points">
+            <li>Modelado Geométrico de Alta Precisión</li>
+            <li>Documentación Técnica Multidisciplinaria</li>
+            <li>Base de Datos para Ingeniería Recurrente</li>
+            <li>Interoperabilidad con Sistemas BIM/CAE</li>
+        </ul>
+    </section>
+
+    <div class="footer">ING. ROBIN HERRERA • 2026</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        :root { --primary: #0f172a; --accent: #06b6d4; }
+        body { font-family: sans-serif; background: #0f172a; height: 95vh; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .card { background: #fff; width: 100%; height: 85vh; border-radius: 12px; display: flex; flex-direction: column; padding: 15px; }
+        h1 { font-size: 3rem; color: var(--primary); text-align: center; margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 5px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex-grow: 1; }
+        .model { background: #f8fafc; border-radius: 10px; padding: 10px; border: 1px solid #e2e8f0; }
+        .model h2 { font-size: 2rem; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+        .model p { font-size: 1.5rem; line-height: 1.3; color: #475569; }
+        .tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 1rem; padding: 2px 6px; border-radius: 4px; margin-top: 5px; font-weight: bold; }
+        .svg-container { text-align: center; padding: 10px; }
+        svg { height: 60px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Modelos de Máquinas de Dibujo</h1>
+        <div class="grid">
+            <div class="model">
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="80" height="40" fill="#cbd5e1"/>
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="#06b6d4" stroke-width="2"/>
+                        <line x1="50" y1="15" x2="50" y2="45" stroke="#06b6d4" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Guía de Deslizamiento</h2>
+                <p>Usa rieles horizontales y verticales. Es la más <b>estable y precisa</b> para formatos grandes.</p>
+                <span class="tag">MÁXIMA ESTABILIDAD</span>
+            </div>
+            <div class="model">
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="80" height="40" fill="#cbd5e1"/>
+                        <path d="M50 10 L70 30 L50 50" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Modelo de Brazos (Codos)</h2>
+                <p>Dos brazos pivotantes que giran sincronizados. Ideal para espacios compactos.</p>
+                <span class="tag">VERSATILIDAD</span>
+            </div>
+        </div>
+        <p style="font-size: 0.7rem; color: #94a3b8; text-align: center; margin-top: 10px;">Nota: Versiones modernas incluyen pantallas digitales y memoria de coordenadas.</p>
+    </div>
+</body>
+</html>

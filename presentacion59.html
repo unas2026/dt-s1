@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trazado Mano Alzada - Ing. Robin Herrera</title>
+    <style>
+        :root {
+            --primary: #2962FF;
+            --bg: #F5F5F5;
+            --panel: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; touch-action: none; }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            border: 5px solid #333;
+        }
+
+        /* Panel de Instrucciones */
+        .sidebar {
+            background: var(--panel);
+            padding: 20px;
+            border-right: 3px solid #DDD;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 15px; text-transform: uppercase; }
+        
+        .instrucciones {
+            font-size: 1.3rem;
+            line-height: 1.3;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .tip {
+            margin-top: 15px;
+            padding: 10px;
+            background: #E3F2FD;
+            border-left: 5px solid var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Área de Práctica */
+        .canvas-container {
+            position: relative;
+            background: #FFF;
+            background-image: radial-gradient(#DDD 1px, transparent 1px);
+            background-size: 20px 20px; /* Grilla de referencia */
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        .controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+        }
+
+        @media (max-height: 450px) {
+            .sidebar { padding: 10px; width: 220px; }
+            h1 { font-size: 1.3rem; }
+            .instrucciones { font-size: 1rem; }
+            .slide { grid-template-columns: 220px 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <div class="sidebar">
+        <h1>Trazado Directo</h1>
+        <div class="instrucciones">
+            <p style="margin-bottom:10px;">📏 <b>Horizontales:</b> Mueve el brazo, no solo la muñeca.</p>
+            <p>📐 <b>Oblicuas:</b> Gira el papel (o tu mano) para buscar el ángulo natural.</p>
+        </div>
+        <div class="tip">
+            💡 Practica trazos rápidos y continuos sobre la cuadrícula.
+        </div>
+    </div>
+
+    <div class="canvas-container">
+        <div class="controls">
+            <button onclick="clearCanvas()">BORRAR LIENZO</button>
+        </div>
+        <canvas id="paintCanvas"></canvas>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('paintCanvas');
+    const ctx = canvas.getContext('2d');
+    let painting = false;
+
+    function resizeCanvas() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+        ctx.strokeStyle = '#222';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startPosition(e) {
+        painting = true;
+        draw(e);
+    }
+
+    function finishedPosition() {
+        painting = false;
+        ctx.beginPath();
+    }
+
+    function draw(e) {
+        if (!painting) return;
+        
+        let clientX, clientY;
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+    }
+
+    canvas.addEventListener('mousedown', startPosition);
+    canvas.addEventListener('touchstart', startPosition);
+    
+    window.addEventListener('mouseup', finishedPosition);
+    window.addEventListener('touchend', finishedPosition);
+    
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('touchmove', draw);
+
+    function clearCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+</script>
+
+</body>
+</html>

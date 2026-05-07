@@ -1,0 +1,197 @@
+﻿Aquí tienes el código actualizado con el **margen reforzado**, la estética **estrictamente en blanco y negro** (incluso en la ampliación) y el sistema de visualización para celular.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lámina Técnica UNAS - Ing. Robin</title>
+    <style>
+        :root {
+            --marco-ancho: 6px; /* Margen reforzado */
+            --linea-fina: 2px;
+            --font-xl: 2.2rem;
+            --font-lg: 1.5rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; touch-action: none; }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a; /* Fondo externo para resaltar la hoja */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* La Hoja A4 Horizontal */
+        .hoja {
+            width: 98%;
+            height: 94%;
+            background: #FFFFFF;
+            padding: 10px;
+            position: relative;
+        }
+
+        /* Marco Perimetral Ancho */
+        .marco-tecnico {
+            border: var(--marco-ancho) solid #000;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .espacio-dibujo {
+            flex-grow: 1;
+            padding: 20px;
+            font-size: 1.2rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Cajetín Compacto (Esquina Inferior Derecha) */
+        .cajetin-mini {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 80px;
+            border-top: var(--marco-ancho) solid #000;
+            border-left: var(--marco-ancho) solid #000;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cajetin-mini strong { font-size: 1.2rem; display: block; }
+        .cajetin-mini span { font-size: 0.7rem; text-transform: uppercase; }
+
+        /* Overlay de Ampliación (Blanco y Negro Puro) */
+        #cajetin-zoom {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #FFFFFF; /* Fondo blanco */
+            z-index: 1000;
+            padding: 40px;
+            flex-direction: column;
+            justify-content: center;
+            border: 15px solid #000; /* Marco gigante en el zoom */
+        }
+
+        .fila-dato {
+            border-bottom: 3px solid #000;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+        }
+
+        .label-zoom {
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .valor-zoom {
+            font-size: var(--font-xl);
+            font-weight: 900;
+            color: #000;
+            line-height: 1.1;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Ajustes para móviles en horizontal */
+        @media (max-height: 450px) {
+            .valor-zoom { font-size: 1.6rem; }
+            .fila-dato { margin-bottom: 10px; }
+            #cajetin-zoom { padding: 20px; border-width: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hoja">
+    <div class="marco-tecnico">
+        
+        <div class="espacio-dibujo">
+            Área de Dibujo Técnico - UNAS
+        </div>
+
+        <!-- Cajetín en esquina -->
+        <div class="cajetin-mini" onclick="abrirZoom()">
+            <span>Membrete</span>
+            <strong>VER DATOS</strong>
+            <span>Tocar para ampliar</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Ampliación del Cajetín -->
+<div id="cajetin-zoom">
+    <button class="btn-cerrar" onclick="cerrarZoom()">CERRAR [X]</button>
+    
+    <div class="fila-dato">
+        <div class="label-zoom">Universidad</div>
+        <div class="valor-zoom">UNAS - HUÁNUCO</div>
+    </div>
+
+    <div class="fila-dato">
+        <div class="label-zoom">Dibujante / Docente</div>
+        <div class="valor-zoom">ING. ROBIN HERRERA</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="fila-dato">
+            <div class="label-zoom">Fecha</div>
+            <div class="valor-zoom">07/05/2026</div>
+        </div>
+        <div class="fila-dato">
+            <div class="label-zoom">Escala</div>
+            <div class="valor-zoom">1:100</div>
+        </div>
+    </div>
+
+    <div class="fila-dato" style="border: none;">
+        <div class="label-zoom">Título de Lámina / Número</div>
+        <div class="valor-zoom">TRAZOS BÁSICOS - L02</div>
+    </div>
+</div>
+
+<script>
+    function abrirZoom() {
+        document.getElementById('cajetin-zoom').style.display = 'flex';
+    }
+
+    function cerrarZoom() {
+        document.getElementById('cajetin-zoom').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
+```

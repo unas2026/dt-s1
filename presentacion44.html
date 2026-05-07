@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Etapas del Diseño</title>
+    <style>
+        :root { --p: #2E7D32; --font-size: 1.2rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #000; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .slide { width: 100%; height: 100%; background: #fff; padding: 20px; display: flex; flex-direction: column; }
+        h1 { color: var(--p); text-align: center; margin-bottom: 15px; font-size: 1.6rem; text-transform: uppercase; }
+        .steps-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-grow: 1; }
+        .step { border: 2px solid var(--p); border-radius: 10px; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: center; background: #F1F8E9; }
+        .step-num { font-weight: bold; color: white; background: var(--p); width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 10px; line-height: 30px; }
+        .step-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; color: #1B5E20; }
+        .step-desc { font-size: 0.95rem; line-height: 1.2; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <h1>Fases del Proyecto Técnico</h1>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-title">Identificación</div>
+            <p class="step-desc">Manifestar claramente la necesidad y objetivos.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-title">Ideación</div>
+            <p class="step-desc">Uso de <b>bocetos</b> para transmitir conceptos.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-title">Análisis</div>
+            <p class="step-desc">Refinamiento con modelos <b>CAD 2D/3D</b>.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-title">Documentación</div>
+            <p class="step-desc">Aprobación de planos de producción.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

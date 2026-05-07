@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Técnica del Compás</title>
+    <style>
+        :root { --primary: #7B1FA2; --secondary: #4A148C; --dark: #212121; --font-size-text: 1.3rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; overflow: hidden; }
+        .text-side { padding: 25px; display: flex; flex-direction: column; justify-content: center; background-color: #f3e5f5; }
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 15px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        ol { padding-left: 20px; }
+        li { font-size: var(--font-size-text); line-height: 1.4; margin-bottom: 12px; color: var(--dark); font-weight: 500; }
+        .visual-side { background: var(--secondary); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; color: white; }
+        .svg-container { width: 90%; background: white; padding: 20px; border-radius: 15px; position: relative; }
+        .btn-action { margin-top: 20px; padding: 12px 25px; font-size: 1.1rem; background: #FFEB3B; border: none; border-radius: 50px; font-weight: bold; color: #000; cursor: pointer; box-shadow: 0 4px 0 #bcab1a; }
+        .btn-action:active { transform: translateY(2px); box-shadow: none; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Técnica de Uso</h1>
+        <ol>
+            <li><strong>Ajuste:</strong> Definir el radio exacto antes de apoyar.</li>
+            <li><strong>Sujeción:</strong> Sostener por el mango entre pulgar e índice.</li>
+            <li><strong>Giro:</strong> Sentido horario, inclinando ligeramente hacia el trazo.</li>
+        </ol>
+    </section>
+    <section class="visual-side">
+        <div class="svg-container">
+            <svg viewBox="0 0 200 150" width="100%">
+                <!-- Centro -->
+                <line x1="90" y1="75" x2="110" y2="75" stroke="#ccc" />
+                <line x1="100" y1="65" x2="100" y2="85" stroke="#ccc" />
+                <!-- Círculo animado -->
+                <circle id="trace" cx="100" cy="75" r="50" fill="none" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="315" stroke-dashoffset="315" />
+                <!-- Compás simplificado -->
+                <g id="compass">
+                    <line x1="100" y1="75" x2="80" y2="20" stroke="#333" stroke-width="3" />
+                    <line x1="150" y1="75" x2="80" y2="20" stroke="#333" stroke-width="3" />
+                    <circle cx="80" cy="20" r="4" fill="#333" />
+                </g>
+            </svg>
+        </div>
+        <button class="btn-action" onclick="trazar()">SIMULAR TRAZO</button>
+    </section>
+</div>
+<script>
+    let activo = false;
+    function trazar() {
+        const circulo = document.getElementById('trace');
+        const compas = document.getElementById('compass');
+        if(!activo) {
+            circulo.style.transition = "stroke-dashoffset 2s linear";
+            circulo.style.strokeDashoffset = "0";
+            compas.style.transition = "transform 2s linear";
+            compas.style.transformOrigin = "100px 75px";
+            compas.style.transform = "rotate(360deg)";
+        } else {
+            circulo.style.transition = "none";
+            circulo.style.strokeDashoffset = "315";
+            compas.style.transition = "none";
+            compas.style.transform = "rotate(0deg)";
+        }
+        activo = !activo;
+    }
+</script>
+</body>
+</html>

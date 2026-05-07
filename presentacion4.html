@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-2 Dibujo Técnico e Industrial</title>
+    <style>
+        :root { --accent: #fbbf24; --bg: #1e293b; --white: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--white); 
+            font-family: sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100%;
+        }
+        .panel { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .panel-alt { background-color: rgba(0,0,0,0.2); border-left: 2px solid var(--accent); }
+        h2 { color: var(--accent); margin-bottom: 15px; font-size: 1.8rem; }
+        .svg-box { margin-bottom: 20px; }
+        .footer-banner {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #000;
+            padding: 8px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="panel">
+            <div class="svg-box">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l5 5"></path>
+                </svg>
+            </div>
+            <h2>Dibujo Artístico</h2>
+            <p>Expresión de ideas reales o imaginarias de naturaleza <b>cultural y estética</b>.</p>
+        </div>
+        <div class="panel panel-alt">
+            <div class="svg-box">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+            </div>
+            <h2>Dibujo Técnico</h2>
+            <p>Método empleado en la industria para describir <b>tamaños y formas exactas</b>.</p>
+        </div>
+    </div>
+    <div class="footer-banner">El Lenguaje de la Industria</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Método Secuencial</title>
+    <style>
+        :root { --primary: #D32F2F; --font-size: 1.25rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #000; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; }
+        .text-side { padding: 25px; display: flex; flex-direction: column; justify-content: center; }
+        h1 { color: var(--primary); font-size: 1.7rem; margin-bottom: 15px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        p { font-size: var(--font-size); line-height: 1.4; color: #333; }
+        .visual-side { background: #FFEBEE; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .flow-item { border: 2px solid var(--primary); padding: 10px; margin: 5px; width: 80%; text-align: center; font-weight: bold; position: relative; }
+        .arrow { font-size: 1.5rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Método Tradicional</h1>
+        <p>Las actividades se realizan en <strong>orden secuencial</strong>. Si manufactura detecta un error, el diseño debe repetirse.</p>
+        <br>
+        <p style="color: var(--primary); font-weight: bold;">Resultado: Desperdicio de recursos y pérdida de tiempo de mercado.</p>
+    </section>
+    <section class="visual-side">
+        <div class="flow-item">DISEÑO</div>
+        <div class="arrow">⬇</div>
+        <div class="flow-item">MATERIALES</div>
+        <div class="arrow">⬇</div>
+        <div class="flow-item">MANUFACTURA</div>
+    </section>
+</div>
+</body>
+</html>

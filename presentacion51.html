@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calidad en el Diseño</title>
+    <style>
+        :root { --primary: #455A64; --accent: #FF9800; --font-size: 1.15rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #000; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .slide { width: 100%; height: 100%; background: #fff; display: flex; flex-direction: column; }
+        header { background: var(--primary); color: white; padding: 10px; text-align: center; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 15px; flex-grow: 1; }
+        .method { border-left: 5px solid var(--accent); padding-left: 10px; margin-bottom: 10px; }
+        strong { color: var(--primary); font-size: 1.2rem; }
+        p { font-size: 1rem; line-height: 1.2; color: #444; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <header>MÉTODOS SISTEMÁTICOS DE CALIDAD</header>
+    <div class="grid">
+        <div class="method">
+            <strong>Six Sigma / DFSS</strong>
+            <p>Uso de estadística para predecir y reducir defectos al mínimo.</p>
+        </div>
+        <div class="method">
+            <strong>DMAIC</strong>
+            <p>Definir, Medir, Analizar, Mejorar y Controlar el funcionamiento.</p>
+        </div>
+        <div class="method">
+            <strong>QFD</strong>
+            <p>Despliegue de la función de calidad orientado 100% al cliente.</p>
+        </div>
+        <div class="method">
+            <strong>Comunicación</strong>
+            <p>Interacción crucial entre ingeniería, mercadotecnia y servicio.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rama Estructural - Gráficos de Ingeniería</title>
+    <style>
+        :root {
+            --primary: #8b5cf6; /* Violeta Estructural */
+            --accent: #5b21b6;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.97);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            flex-grow: 1;
+            padding: 20px 10% 40px 10%;
+        }
+
+        .header-space {
+            flex-grow: 1;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-top: 8px solid var(--primary);
+            animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table tr td {
+            padding: 12px 5px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .label {
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            width: 35%;
+        }
+
+        .value {
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: #334155;
+        }
+
+        .image-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border: 1px solid #e2e8f0;
+        }
+
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            .wrapper { padding: 10px 5% 20px 5%; }
+            .main-card { padding: 20px; }
+            h1 { font-size: 1.5rem; margin-bottom: 10px; }
+            .grid-container { gap: 15px; }
+            .value { font-size: 0.9rem; }
+            .label { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="header-space"></div>
+
+        <div class="main-card">
+            <h1>Estructural</h1>
+
+            <div class="grid-container">
+                <div class="info-side">
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">Actividades</td>
+                            <td class="value">Planeación, Diseño, Fabricación, Construcción</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Productos</td>
+                            <td class="value">Materiales, Edificios, Máquinas, Vehículos, Puentes</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Áreas Especializadas</td>
+                            <td class="value">Diseños estructurales, Edificios, Planos, Barcos, Automóviles y Puentes</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="image-side">
+                    <div class="image-container">
+                        <img src="presentacion15.png" alt="Gráficos de Ingeniería Estructural">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

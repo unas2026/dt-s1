@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Regla T - Alta Visibilidad</title>
+    <style>
+        :root {
+            --primary: #D84315;
+            --secondary: #00695C;
+            --dark: #212121;
+            /* Fuente grande por defecto para evitar el zoom */
+            --font-size-text: 1.3rem; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr; /* Prioridad al texto */
+            overflow: hidden;
+        }
+
+        /* Columna de Texto */
+        .text-side {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 4px solid var(--primary);
+            display: inline-block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: var(--font-size-text);
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        li::before {
+            content: "■";
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* Columna Visual */
+        .visual-side {
+            background: var(--secondary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: white;
+        }
+
+        .svg-container {
+            width: 90%;
+            height: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-action {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            background: #FFC107;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #bf9000;
+        }
+
+        .btn-action:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        /* Ajustes finales para celulares muy pequeños */
+        @media (max-height: 400px) {
+            h1 { font-size: 1.4rem; margin-bottom: 10px; }
+            li { font-size: 1.1rem; margin-bottom: 8px; }
+            .btn-action { padding: 8px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <!-- SECCIÓN DE TEXTO: Letras grandes y claras -->
+    <section class="text-side">
+        <h1>La Regla T</h1>
+        <ul>
+            <li><strong>Cabeza:</strong> Apoyo fijo que guía el movimiento.</li>
+            <li><strong>Hoja:</strong> Borde recto para trazo y soporte.</li>
+            <li><strong>Función:</strong> Líneas horizontales y base para escuadras.</li>
+            <li><strong>Uso:</strong> Siempre apoyada al lado izquierdo del tablero.</li>
+        </ul>
+    </section>
+
+    <!-- SECCIÓN VISUAL: Gráfico e Interacción -->
+    <section class="visual-side">
+        <div class="svg-container">
+            <svg viewBox="0 0 200 120" width="100%">
+                <!-- Tablero -->
+                <rect x="10" y="10" width="180" height="100" fill="#E0C9A6" stroke="#5D4037" stroke-width="2"/>
+                <!-- Regla T -->
+                <g id="regla-t">
+                    <rect x="2" y="30" width="12" height="40" fill="#3E2723" rx="2"/>
+                    <rect x="14" y="45" width="160" height="8" fill="rgba(33, 150, 243, 0.7)" stroke="#1976D2" stroke-width="1"/>
+                </g>
+            </svg>
+        </div>
+        <button class="btn-action" onclick="animar()">DESLIZAR REGLA</button>
+    </section>
+</div>
+
+<script>
+    let movido = false;
+    function animar() {
+        const regla = document.getElementById('regla-t');
+        regla.style.transition = "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)";
+        if (!movido) {
+            regla.style.transform = "translateY(30px)";
+        } else {
+            regla.style.transform = "translateY(0px)";
+        }
+        movido = !movido;
+    }
+</script>
+
+</body>
+</html>

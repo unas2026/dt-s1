@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SolidWorks - Ing. Robin Herrera</title>
+    <style>
+        :root {
+            --sw-red: #D32F2F; /* Rojo SolidWorks */
+            --dark-steel: #263238;
+            --white: #FFFFFF;
+            --text-size: 1.5rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Arial Narrow', sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border: 12px solid var(--dark-steel);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--dark-steel);
+            color: var(--white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .sw-logo {
+            background: var(--sw-red);
+            padding: 5px 15px;
+            font-weight: 900;
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex-grow: 1;
+            padding: 25px;
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #F5F5F5;
+            border-left: 8px solid var(--sw-red);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--sw-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: var(--text-size);
+            color: #333;
+            line-height: 1.3;
+            font-weight: bold;
+        }
+
+        .iteration-badge {
+            grid-column: span 2;
+            background: #E8F5E9;
+            color: #2E7D32;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 2px dashed #2E7D32;
+        }
+
+        @media (max-height: 450px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1.2rem; }
+            h2 { font-size: 1.3rem; }
+            .main-container { padding: 15px; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <header>
+        <h1>INGENIERÍA 3D</h1>
+        <div class="sw-logo">DS SOLIDWORKS</div>
+    </header>
+
+    <div class="main-container">
+        <div class="feature-card">
+            <h2>Modelado Paramétrico</h2>
+            <p>Diseño basado en dimensiones y relaciones geométricas vinculadas.</p>
+        </div>
+
+        <div class="feature-card">
+            <h2>Ensamblaje Inteligente</h2>
+            <p>Simulación de movimiento y verificación de interferencias entre piezas.</p>
+        </div>
+
+        <div class="iteration-badge">
+            IDEAL PARA DISEÑO CONCURRENTE: El cambio en una pieza actualiza todo el proyecto automáticamente.
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Escalas 2 - Dimensiones</title>
+    <style>
+        :root { --primary: #2E7D32; --secondary: #1B5E20; --dark: #212121; --font-size-text: 1.25rem; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background-color: #000; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .slide { width: 100%; height: 100%; background: #fff; display: grid; grid-template-columns: 1.1fr 0.9fr; overflow: hidden; }
+        .text-side { padding: 20px; display: flex; flex-direction: column; justify-content: center; background-color: #f8fcf8; }
+        h1 { color: var(--primary); font-size: 1.7rem; margin-bottom: 12px; border-bottom: 4px solid var(--primary); display: inline-block; }
+        li { font-size: var(--font-size-text); line-height: 1.3; margin-bottom: 10px; color: var(--dark); font-weight: 500; display: flex; align-items: flex-start; }
+        li::before { content: "✔"; color: var(--primary); margin-right: 10px; font-weight: bold; }
+        .visual-side { background: var(--secondary); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px; }
+        .comparison-box { width: 90%; background: white; padding: 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+        .box-label { font-size: 0.8rem; font-weight: bold; color: #555; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+<div class="slide">
+    <section class="text-side">
+        <h1>Dimensiones de Trazo</h1>
+        <ul>
+            <li><strong>Escala Natural (1:1):</strong> El dibujo tiene el tamaño real del objeto.</li>
+            <li><strong>Reducción (1:X):</strong> Para objetos grandes (barcos, casas). Ej: 1:48 o 1:5.</li>
+            <li><strong>Ampliación (X:1):</strong> Para piezas diminutas (relojería). Ej: 5:1.</li>
+        </ul>
+    </section>
+    <section class="visual-side">
+        <div class="comparison-box">
+            <div>
+                <p class="box-label">REDUCCIÓN (1:2)</p>
+                <rect style="width:40px; height:20px; background:#4CAF50; display:block; border:1px solid #222;"></rect>
+            </div>
+            <div>
+                <p class="box-label">NATURAL (1:1)</p>
+                <rect style="width:80px; height:40px; background:#4CAF50; display:block; border:1px solid #222;"></rect>
+            </div>
+            <div>
+                <p class="box-label">AMPLIACIÓN (2:1)</p>
+                <rect style="width:140px; height:70px; background:#4CAF50; display:block; border:1px solid #222;"></rect>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

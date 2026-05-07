@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trazado Técnico - Ing. Robin Herrera</title>
+    <style>
+        :root {
+            --primary: #D32F2F; /* Rojo técnico */
+            --bg: #ECEFF1;
+            --panel: #263238;
+            --font-size: 1.5rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; touch-action: none; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #000;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+        }
+
+        /* Panel Lateral */
+        .sidebar {
+            background: var(--panel);
+            padding: 25px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 4px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 10px; }
+        
+        .instrucciones {
+            font-size: 1.3rem;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .badge {
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(211, 47, 47, 0.2);
+            border: 1px solid var(--primary);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Área de Dibujo */
+        .canvas-container {
+            position: relative;
+            background: #FFF;
+            background-image: 
+                linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+                linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        canvas { width: 100%; height: 100%; cursor: crosshair; }
+
+        .btn-clear {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        @media (max-height: 450px) {
+            .sidebar { width: 200px; padding: 15px; }
+            h1 { font-size: 1.4rem; }
+            .instrucciones { font-size: 1rem; }
+            .slide { grid-template-columns: 200px 1fr; }
+            .btn-clear { padding: 10px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <div class="sidebar">
+        <h1>Trazo Geométrico</h1>
+        <div class="instrucciones">
+            <p>1. Toca el punto inicial.</p>
+            <p>2. Arrastra hasta el final.</p>
+            <p>3. Suelta para fijar la <b>línea recta</b>.</p>
+        </div>
+        <div class="badge">RECTAS PERFECTAS (Sin pulso)</div>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="tempCanvas" style="position: absolute; top: 0; left: 0; pointer-events: none;"></canvas>
+        <button class="btn-clear" onclick="clearAll()">REINICIAR</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const tempCanvas = document.getElementById('tempCanvas');
+    const tCtx = tempCanvas.getContext('2d');
+
+    let startX, startY;
+    let drawing = false;
+
+    function resize() {
+        [canvas, tempCanvas].forEach(c => {
+            c.width = c.parentElement.clientWidth;
+            c.height = c.parentElement.clientHeight;
+        });
+        setupContext(ctx);
+        setupContext(tCtx);
+    }
+
+    function setupContext(c) {
+        c.strokeStyle = '#212121';
+        c.lineWidth = 4;
+        c.lineCap = 'round';
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('touchstart', start);
+
+    function start(e) {
+        drawing = true;
+        const pos = getPos(e);
+        startX = pos.x;
+        startY = pos.y;
+    }
+
+    window.addEventListener('mousemove', move);
+    window.addEventListener('touchmove', move);
+
+    function move(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        
+        tCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+        tCtx.beginPath();
+        tCtx.setLineDash([5, 5]); // Línea guía discontinua
+        tCtx.moveTo(startX, startY);
+        tCtx.lineTo(pos.x, pos.y);
+        tCtx.stroke();
+    }
+
+    window.addEventListener('mouseup', end);
+    window.addEventListener('touchend', end);
+
+    function end(e) {
+        if (!drawing) return;
+        drawing = false;
+        
+        // Dibujar la línea definitiva en el canvas principal
+        const pos = getPos(e.changedTouches ? e.changedTouches[0] : e);
+        ctx.beginPath();
+        ctx.setLineDash([]); // Línea sólida
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        
+        tCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+    }
+
+    function clearAll() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        tCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+    }
+</script>
+
+</body>
+</html>
